@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Rising Sun Plumbing Ltd</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <!-- Same nav as before -->
+        <div class="logo">
+            <i class="fas fa-sun"></i>
+            <span>Rising Sun Plumbing</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button onclick="toggleCart()" class="cart-btn"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></button>
+        </div>
+    </nav>
+
+    <header class="hero" style="height: 40vh; background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://picsum.photos/id/106/1920/800');">
+        <div class="hero-content">
+            <h1>Plumbing Supplies & Tools</h1>
+        </div>
+    </header>
+
+    <section class="services-preview">
+        <div class="service-grid" id="shop-grid"></div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Rising Sun Plumbing Ltd.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let products = [
+            {id: 101, title: "High Quality Wrench Set", price: 45, img: "https://picsum.photos/id/180/400/300"},
+            {id: 102, title: "Pipe Fittings Kit", price: 29, img: "https://picsum.photos/id/201/400/300"},
+            {id: 103, title: "LED Flashlight for Plumbers", price: 22, img: "https://picsum.photos/id/133/400/300"}
+        ];
+
+        function renderShop() {
+            const grid = document.getElementById('shop-grid');
+            grid.innerHTML = '';
+            products.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'service-card';
+                card.innerHTML = `
+                    <img src="${p.img}" alt="${p.title}">
+                    <div class="content">
+                        <h3>${p.title}</h3>
+                        <p><strong>$${p.price}</strong></p>
+                        <button onclick="addProductToCart(${p.id})">Add to Cart</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function addProductToCart(id) {
+            const prod = products.find(p => p.id === id);
+            if (prod) {
+                cart.push(prod);
+                updateCartCount();
+                alert('Added to cart!');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderShop();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

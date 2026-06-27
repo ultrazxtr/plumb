@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Rising Sun Plumbing Ltd</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-sun"></i>
+            <span>Rising Sun Plumbing - Admin</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="blog.html">View Blog</a></li>
+        </ul>
+    </nav>
+
+    <div style="padding: 2rem 5%; max-width: 1200px; margin: 0 auto;">
+        <h1>Admin Dashboard</h1>
+        
+        <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+            <!-- New Post Form -->
+            <div style="flex: 1; min-width: 400px; background: #222; padding: 2rem; border-radius: 15px;">
+                <h2>Add New Blog Post / Job</h2>
+                <form id="new-post-form">
+                    <input type="text" id="post-title" placeholder="Title" required style="width:100%; padding:1rem; margin-bottom:1rem;">
+                    <textarea id="post-content" placeholder="Content" rows="5" required style="width:100%; padding:1rem; margin-bottom:1rem;"></textarea>
+                    <input type="text" id="post-image" placeholder="Image URL (e.g. https://picsum.photos/...)" value="https://picsum.photos/id/1015/800/400" style="width:100%; padding:1rem; margin-bottom:1rem;">
+                    <button type="submit" style="width:100%; padding:1rem; background:var(--primary);">Post Now</button>
+                </form>
+            </div>
+
+            <!-- Listings -->
+            <div style="flex: 1; min-width: 400px;">
+                <h2>Current Posts</h2>
+                <div id="admin-posts-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function renderAdminPosts() {
+            const container = document.getElementById('admin-posts-list');
+            container.innerHTML = '';
+            blogPosts.forEach((post, index) => {
+                const div = document.createElement('div');
+                div.style.background = '#333';
+                div.style.padding = '1rem';
+                div.style.marginBottom = '1rem';
+                div.style.borderRadius = '8px';
+                div.innerHTML = `
+                    <strong>${post.title}</strong>
+                    <p>${post.content.substring(0, 100)}...</p>
+                    <button onclick="deletePost(${index})">Delete</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        window.deletePost = function(index) {
+            if (confirm('Delete this post?')) {
+                blogPosts.splice(index, 1);
+                renderAdminPosts();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAdminPosts();
+
+            const form = document.getElementById('new-post-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = document.getElementById('post-title').value;
+                const content = document.getElementById('post-content').value;
+                const img = document.getElementById('post-image').value || 'https://picsum.photos/id/1018/800/400';
+                
+                blogPosts.push({
+                    id: Date.now(),
+                    title,
+                    content,
+                    img,
+                    comments: []
+                });
+                
+                alert('Post added successfully!');
+                form.reset();
+                renderAdminPosts();
+            });
+        });
+    </script>
+</body>
+</html>

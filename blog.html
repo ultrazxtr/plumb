@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Rising Sun Plumbing Ltd</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-sun"></i>
+            <span>Rising Sun Plumbing</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button onclick="toggleCart()" class="cart-btn"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></button>
+        </div>
+    </nav>
+
+    <header class="hero" style="height: 40vh; background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://picsum.photos/id/1018/1920/800');">
+        <div class="hero-content">
+            <h1>Plumbing Tips & News</h1>
+        </div>
+    </header>
+
+    <section class="services-preview">
+        <div id="blog-posts" class="service-grid" style="grid-template-columns: 1fr;"></div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Rising Sun Plumbing Ltd.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function renderBlog() {
+            const container = document.getElementById('blog-posts');
+            container.innerHTML = '';
+            blogPosts.forEach(post => {
+                const postEl = document.createElement('div');
+                postEl.className = 'service-card';
+                postEl.style.maxWidth = '800px';
+                postEl.style.margin = '0 auto 3rem';
+                postEl.innerHTML = `
+                    <img src="${post.img}" alt="${post.title}" style="height: 300px;">
+                    <div class="content">
+                        <h2>${post.title}</h2>
+                        <p>${post.content}</p>
+                        <div class="comments">
+                            <h4>Comments (${post.comments.length})</h4>
+                            <div id="comments-list-${post.id}"></div>
+                            <form onsubmit="addComment(${post.id}, event)">
+                                <input type="text" id="comment-name-${post.id}" placeholder="Your Name" required style="width:100%; padding:0.5rem; margin-bottom:0.5rem;">
+                                <textarea id="comment-text-${post.id}" placeholder="Write a comment..." required style="width:100%; padding:0.5rem;"></textarea>
+                                <button type="submit">Post Comment</button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(postEl);
+                renderComments(post.id);
+            });
+        }
+
+        function renderComments(postId) {
+            const post = blogPosts.find(p => p.id === postId);
+            if (!post) return;
+            const list = document.getElementById(`comments-list-${postId}`);
+            if (!list) return;
+            list.innerHTML = '';
+            post.comments.forEach(c => {
+                const div = document.createElement('div');
+                div.style.marginBottom = '1rem';
+                div.style.padding = '1rem';
+                div.style.background = '#333';
+                div.innerHTML = `<strong>${c.name}:</strong> ${c.text}`;
+                list.appendChild(div);
+            });
+        }
+
+        window.addComment = function(postId, e) {
+            e.preventDefault();
+            const nameInput = document.getElementById(`comment-name-${postId}`);
+            const textInput = document.getElementById(`comment-text-${postId}`);
+            const post = blogPosts.find(p => p.id === postId);
+            if (post && nameInput.value && textInput.value) {
+                post.comments.push({
+                    name: nameInput.value,
+                    text: textInput.value
+                });
+                renderComments(postId);
+                nameInput.value = '';
+                textInput.value = '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderBlog);
+    </script>
+</body>
+</html>
